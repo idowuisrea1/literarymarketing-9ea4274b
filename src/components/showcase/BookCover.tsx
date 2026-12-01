@@ -1,22 +1,33 @@
-import { cn } from "@/lib/utils";
+import { CoverArt, type Motif, type Palette } from "./art";
 
-/** Original, CSS-drawn fictional cover. No real artwork. Sizes itself from its container width. */
+/**
+ * Cover used by Samples 01 and 02. It now renders finished vector cover artwork (see art.tsx)
+ * instead of a gradient with text. The two colours it receives pick the artwork's palette.
+ */
+const MOTIFS: Record<string, Motif> = {
+  "Ninety Days to Midnight": "harbor",
+  "Cold Harbor Rising": "harbor",
+  "The Salt Ledger": "map",
+  "Dead Reckoning at Dusk": "glass",
+  "Lowtide Protocol": "river",
+  "The Quiet Passenger": "glass",
+  "Glass House Rules": "glass",
+  "Last Light Motel": "deco",
+  "The Quiet Orchard": "orchard",
+  "A Season of Salt": "river",
+  "Small Weather": "moon",
+};
+
+const ALL: Motif[] = ["harbor", "orchard", "bloom", "crown", "glass", "steps", "moon", "river", "deco", "map"];
+
+function mix(a: string, b: string, t: number) {
+  const p = (h: string) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16));
+  const [x, y] = [p(a), p(b)];
+  return `#${x.map((v, i) => Math.round(v + (y[i]! - v) * t).toString(16).padStart(2, "0")).join("")}`;
+}
+
 export function BookCover({ title, author, from, to, tag = "A Novel", className }: { title: string; author: string; from: string; to: string; tag?: string; className?: string }) {
-  return (
-    <div
-      role="img"
-      aria-label={`Fictional book cover: ${title} by ${author}`}
-      className={cn("relative aspect-[2/3] w-full overflow-hidden rounded-[4px] shadow-2xl [container-type:inline-size]", className)}
-      style={{ background: `linear-gradient(160deg, ${from}, ${to})` }}
-    >
-      <div aria-hidden="true" className="absolute inset-0 opacity-35 mix-blend-overlay" style={{ backgroundImage: "radial-gradient(circle at 72% 18%, #fff 0, transparent 46%)" }} />
-      <div aria-hidden="true" className="absolute inset-y-0 left-0 w-[6%] bg-black/30" />
-      <div aria-hidden="true" className="absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-black/45 to-transparent" />
-      <div aria-hidden="true" className="absolute inset-0 flex flex-col justify-between p-[9%] pl-[14%] text-white">
-        <p className="text-[length:5cqw] uppercase tracking-[0.3em] opacity-80">{tag}</p>
-        <p className="font-serif text-[length:15cqw] font-bold uppercase leading-[1.02]">{title}</p>
-        <p className="text-[length:5.5cqw] uppercase tracking-[0.22em]">{author}</p>
-      </div>
-    </div>
-  );
+  const motif = MOTIFS[title] ?? ALL[title.length % ALL.length]!;
+  const palette: Palette = [mix(from, "#000000", 0.62), from, mix(to, "#ffffff", 0.35), "#ffffff"];
+  return <CoverArt motif={motif} title={title} author={author} tag={tag} palette={palette} className={className} />;
 }

@@ -5,6 +5,7 @@ import { cn } from "@/lib/utils";
  * Original vector artwork for the showcase demos. Everything here is drawn in code (SVG), so it is
  * resolution independent and stays sharp at any size. It is illustration, not photography.
  * Palette order: [dark, mid, light/accent, text].
+ * CoverArt switches to a wide 16:9 poster layout when its className contains "aspect-video".
  */
 export type Palette = [string, string, string, string];
 export type Motif = "harbor" | "orchard" | "bloom" | "crown" | "glass" | "steps" | "moon" | "river" | "deco" | "map";
@@ -160,30 +161,38 @@ function Motifs({ motif, p }: { motif: Motif; p: Palette }) {
 export function CoverArt({ motif, title, author, tag = "A Novel", palette, className, label }: { motif: Motif; title: string; author: string; tag?: string; palette: Palette; className?: string; label?: string }) {
   const uid = useId().replace(/:/g, "");
   const [d, m, l, ink] = palette;
-  const lines = wrap(title);
-  const longest = Math.max(...lines.map((x) => x.length));
-  const size = Math.min(88, 500 / (longest * 0.56));
-  const startY = 735 - (lines.length - 1) * size * 0.5;
+  const wide = !!className?.includes("aspect-video");
+  const W = wide ? 1280 : 600;
+  const H = wide ? 720 : 900;
+  const lines = title ? wrap(title, wide ? 16 : 13) : [];
+  const longest = lines.length ? Math.max(...lines.map((x) => x.length)) : 1;
+  const size = Math.min(wide ? 92 : 88, (wide ? 560 : 500) / (longest * 0.56));
+  const startY = wide ? 340 - (lines.length - 1) * size * 0.3 : 735 - (lines.length - 1) * size * 0.5;
+  const x0 = wide ? 80 : 300;
+  const anchor = wide ? "start" : "middle";
   return (
-    <svg viewBox="0 0 600 900" role="img" aria-label={label ?? `Illustrated cover artwork for ${title} by ${author}`} className={cn("block h-auto w-full", className)}>
+    <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label={label ?? `Illustrated cover artwork for ${title} by ${author}`} className={cn("block h-auto w-full", className)}>
       <defs>
         <linearGradient id={`${uid}g`} x1="0" y1="0" x2="0.3" y2="1"><stop offset="0" stopColor={m} /><stop offset="1" stopColor={d} /></linearGradient>
         <linearGradient id={`${uid}f`} x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor={d} stopOpacity="0" /><stop offset=".55" stopColor={d} stopOpacity=".88" /><stop offset="1" stopColor={d} /></linearGradient>
+        <linearGradient id={`${uid}h`} x1="0" y1="0" x2="1" y2="0"><stop offset="0" stopColor={d} /><stop offset=".42" stopColor={d} stopOpacity=".94" /><stop offset=".62" stopColor={d} stopOpacity="0" /></linearGradient>
         <linearGradient id={`${uid}s`} x1="0" x2="1"><stop offset="0" stopColor="#000" stopOpacity=".5" /><stop offset=".08" stopColor="#fff" stopOpacity=".16" /><stop offset=".12" stopColor="#000" stopOpacity=".12" /><stop offset="1" stopColor="#000" stopOpacity="0" /></linearGradient>
         <filter id={`${uid}n`}><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="4" /><feColorMatrix values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 .09 0" /></filter>
       </defs>
-      <rect width="600" height="900" fill={`url(#${uid}g)`} />
-      <Motifs motif={motif} p={palette} />
-      <rect y="430" width="600" height="470" fill={`url(#${uid}f)`} />
-      <text x="300" y="74" textAnchor="middle" fill={ink} opacity=".85" fontFamily={SANS} fontSize="21" letterSpacing="7">{tag.toUpperCase()}</text>
-      <text textAnchor="middle" fill={ink} fontFamily={SERIF} fontWeight="700" fontSize={size}>
-        {lines.map((ln, i) => <tspan key={i} x="300" y={startY + i * size * 1.02}>{ln.toUpperCase()}</tspan>)}
-      </text>
-      <rect x="230" y="818" width="140" height="3" fill={l} />
-      <text x="300" y="862" textAnchor="middle" fill={ink} fontFamily={SANS} fontSize="26" letterSpacing="8">{author.toUpperCase()}</text>
-      <rect width="600" height="900" filter={`url(#${uid}n)`} />
-      <rect width="600" height="900" fill={`url(#${uid}s)`} />
-      <rect x="16" y="16" width="568" height="868" fill="none" stroke={l} strokeOpacity=".35" />
+      <rect width={W} height={H} fill={`url(#${uid}g)`} />
+      {wide ? <g transform="translate(640 0)"><Motifs motif={motif} p={palette} /></g> : <Motifs motif={motif} p={palette} />}
+      {wide ? <rect width={W} height={H} fill={`url(#${uid}h)`} /> : <rect y="430" width="600" height="470" fill={`url(#${uid}f)`} />}
+      {tag && title ? <text x={x0} y={wide ? 200 : 74} textAnchor={anchor} fill={ink} opacity=".85" fontFamily={SANS} fontSize={wide ? 24 : 21} letterSpacing="7">{tag.toUpperCase()}</text> : null}
+      {lines.length ? (
+        <text textAnchor={anchor} fill={ink} fontFamily={SERIF} fontWeight="700" fontSize={size}>
+          {lines.map((ln, i) => <tspan key={i} x={x0} y={startY + i * size * 1.02}>{ln.toUpperCase()}</tspan>)}
+        </text>
+      ) : null}
+      {title ? <rect x={wide ? 80 : 230} y={wide ? 560 : 818} width="140" height="3" fill={l} /> : null}
+      {author ? <text x={x0} y={wide ? 612 : 862} textAnchor={anchor} fill={ink} fontFamily={SANS} fontSize={wide ? 26 : 26} letterSpacing="8">{author.toUpperCase()}</text> : null}
+      <rect width={W} height={H} filter={`url(#${uid}n)`} />
+      {wide ? null : <rect width="600" height="900" fill={`url(#${uid}s)`} />}
+      <rect x="16" y="16" width={W - 32} height={H - 32} fill="none" stroke={l} strokeOpacity=".35" />
     </svg>
   );
 }
