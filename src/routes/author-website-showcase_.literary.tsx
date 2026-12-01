@@ -3,6 +3,7 @@ import { useState } from "react";
 import { ArrowLeft, ChevronLeft, ChevronRight, Menu, X } from "lucide-react";
 import { Reveal, Tilt } from "@/components/site/primitives";
 import { BookCover } from "@/components/showcase/BookCover";
+import { Portrait } from "@/components/showcase/art";
 import { NewsletterDemo } from "@/components/showcase/NewsletterDemo";
 import { INDEXABLE, SITE_ORIGIN } from "@/data/showcase";
 import { trackEvent } from "@/lib/analytics";
@@ -94,7 +95,7 @@ function LiteraryDemo() {
       {/* Literarymarketing demo bar */}
       <div className="flex flex-wrap items-center justify-between gap-2 bg-[#1d1b18] px-4 py-2 text-xs text-[#f6f1e7]">
         <Link to="/author-website-showcase" activeOptions={{ exact: true }} className="inline-flex min-h-11 items-center gap-1 font-semibold underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-white"><ArrowLeft className="h-4 w-4" aria-hidden="true" /> Back to the Literarymarketing showcase</Link>
-        <span>Sample 02 of Literarymarketing's Author Website Showcase. Fictional author and content.</span>
+        <span>Sample 02 of Literarymarketing's Author Website Showcase. Fictional author, artwork and content.</span>
         <a href="/#contact" onClick={() => trackEvent("cta_click", { cta: "sample02_build" })} className="inline-flex min-h-11 items-center bg-[#f6f1e7] px-4 font-semibold text-[#1d1b18] focus-visible:outline focus-visible:outline-2 focus-visible:outline-white">Build My Author Website</a>
       </div>
 
@@ -143,12 +144,8 @@ function LiteraryDemo() {
           <section id="s2-about" aria-labelledby="s2-about-h" className="scroll-mt-6 py-20">
             <div className="grid gap-10 md:grid-cols-[0.45fr_1fr]">
               <Reveal>
-                <svg role="img" aria-label="Illustrative author portrait (not a real person)" viewBox="0 0 200 240" className="mx-auto w-44 md:w-full md:max-w-[14rem]">
-                  <rect width="200" height="240" fill="#e9e1d0" />
-                  <circle cx="100" cy="96" r="40" fill="none" stroke="#2f3b34" strokeWidth="2" />
-                  <path d="M28 240c0-56 33-86 72-86s72 30 72 86" fill="none" stroke="#2f3b34" strokeWidth="2" />
-                  <path d="M70 86c10-26 50-30 62-2" fill="none" stroke="#2f3b34" strokeWidth="2" />
-                </svg>
+                <Portrait name="Imani Lowe" skin="#8a5a3c" hair="#1b1b1b" style="curly" shirt="#2f3b34" glasses bg={["#e9e1d0", "#c9bfa8"]} className="mx-auto w-44 md:w-full md:max-w-[14rem]" />
+                <p className="mt-2 text-xs text-[#5b564d]">Illustrated portrait, not a photograph.</p>
               </Reveal>
               <Reveal delay={0.1}>
                 <Eyebrow>About</Eyebrow>
@@ -286,7 +283,7 @@ function LiteraryDemo() {
             {NAV.map(([l, id]) => <a key={id} href={`#${id}`} className={cn("flex min-h-11 items-center text-sm text-[#3d3a34] hover:text-[#1d1b18]", FOCUS)}>{l}</a>)}
           </nav>
         </div>
-        <p className="mx-auto mt-6 max-w-6xl text-xs text-[#5b564d]">Demonstration concept by Literary Marketing. All authors, titles, reviews, publications, events and venues are fictional.</p>
+        <p className="mx-auto mt-6 max-w-6xl text-xs text-[#5b564d]">Demonstration concept by Literary Marketing. All authors, titles, reviews, publications, events, venues and artwork are fictional.</p>
       </footer>
     </div>
   );

@@ -1,9 +1,11 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { useRef, useState } from "react";
+import { useState } from "react";
 import { motion, useReducedMotion } from "framer-motion";
-import { ArrowLeft, Menu, Play, X } from "lucide-react";
+import { ArrowLeft, Menu, X } from "lucide-react";
 import { Reveal, Tilt } from "@/components/site/primitives";
 import { BookCover } from "@/components/showcase/BookCover";
+import { BookMockup, CoverArt, Portrait } from "@/components/showcase/art";
+import { TrailerPanel } from "@/components/showcase/shell";
 import { NewsletterDemo } from "@/components/showcase/NewsletterDemo";
 import { INDEXABLE, SITE_ORIGIN } from "@/data/showcase";
 import { trackEvent } from "@/lib/analytics";
@@ -36,6 +38,7 @@ const BTN = cn("inline-flex min-h-11 items-center justify-center gap-2 px-5 py-2
 const RETAILERS = ["Amazon", "Barnes & Noble", "Apple Books", "Bookshop.org"];
 
 const LATEST = { title: "Ninety Days to Midnight", author: "Dane Corvin", from: "#7a0f14", to: "#e5322d" };
+const HARBOR_PAL: [string, string, string, string] = ["#12090b", "#7a0f14", "#ff9a8f", "#fff4ec"];
 
 type Book = { id: string; title: string; series: string; n?: number; year: number; from: string; to: string; blurb: string };
 const BOOKS: Book[] = [
@@ -57,7 +60,7 @@ const REVIEWS = [
 
 const PRESS = ["Northgate Courier", "Parallax Weekly", "Tidewater Radio Hour", "The Lantern Podcast"];
 
-const LINKS = [["Latest", "s1-latest"], ["Books", "s1-books"], ["Reviews", "s1-reviews"], ["Media", "s1-media"], ["Newsletter", "s1-news"]] as const;
+const LINKS = [["Latest", "s1-latest"], ["Trailer", "s1-trailer"], ["Books", "s1-books"], ["Reviews", "s1-reviews"], ["Media", "s1-media"], ["Newsletter", "s1-news"]] as const;
 
 function Heading({ children, id }: { children: React.ReactNode; id: string }) {
   return <h2 id={id} className="font-serif text-3xl font-bold uppercase tracking-tight sm:text-5xl">{children}</h2>;
@@ -65,7 +68,6 @@ function Heading({ children, id }: { children: React.ReactNode; id: string }) {
 
 function BestsellerDemo() {
   const reduce = useReducedMotion();
-  const dialog = useRef<HTMLDialogElement>(null);
   const [menu, setMenu] = useState(false);
   const [series, setSeries] = useState("All");
   const [note, setNote] = useState("");
@@ -73,7 +75,6 @@ function BestsellerDemo() {
   const shown = BOOKS.filter((b) => series === "All" || b.series === series);
 
   const buy = (r: string) => { setNote(`Demo: on a live site this button opens ${r} with your book's real link.`); trackEvent("showcase_sample_buy", { sample: "bestseller", retailer: r }); };
-  const openTrailer = () => { dialog.current?.showModal(); trackEvent("showcase_sample_trailer", { sample: "bestseller" }); };
 
   return (
     <div className="min-h-screen bg-[#0a0a0f] font-sans text-[#f3efe6]">
@@ -82,7 +83,7 @@ function BestsellerDemo() {
       {/* Literarymarketing demo bar */}
       <div className="flex flex-wrap items-center justify-between gap-2 bg-[#f3efe6] px-4 py-2 text-xs text-[#0a0a0f]">
         <Link to="/author-website-showcase" activeOptions={{ exact: true }} className={cn("inline-flex min-h-11 items-center gap-1 font-semibold underline", FOCUS)}><ArrowLeft className="h-4 w-4" aria-hidden="true" /> Back to the Literarymarketing showcase</Link>
-        <span>Sample 01 of Literarymarketing's Author Website Showcase. Fictional author and content.</span>
+        <span>Sample 01 of Literarymarketing's Author Website Showcase. Fictional author, artwork and content.</span>
         <a href="/#contact" onClick={() => trackEvent("cta_click", { cta: "sample01_build" })} className={cn("inline-flex min-h-11 items-center bg-[#0a0a0f] px-4 font-semibold text-white", FOCUS)}>Build My Author Website</a>
       </div>
 
@@ -119,7 +120,7 @@ function BestsellerDemo() {
                 {RETAILERS.map((r, i) => <button key={r} type="button" onClick={() => buy(r)} className={cn(BTN, i === 0 ? RED : "border border-white/30 hover:bg-white/10")}>{r}</button>)}
               </div>
               <p role="status" className="mt-3 min-h-6 text-sm text-[#f3efe6]/70">{note}</p>
-              <button type="button" onClick={openTrailer} className={cn(BTN, "mt-2 border border-white/30 hover:bg-white/10")}><Play className="h-4 w-4" aria-hidden="true" /> Watch the trailer</button>
+              <a href="#s1-trailer" className={cn(BTN, "mt-2 border border-white/30 hover:bg-white/10")}>Watch the trailer</a>
             </div>
             <motion.div className="mx-auto w-64 sm:w-72" initial={reduce ? false : { opacity: 0, y: 40, rotate: -3 }} animate={{ opacity: 1, y: 0, rotate: 0 }} transition={{ duration: 1, delay: 0.15, ease: [0.22, 1, 0.36, 1] }}>
               <Tilt max={8}><BookCover {...LATEST} tag="A Harbor Line Thriller" className="shadow-[0_30px_80px_-20px_rgba(229,50,45,0.6)]" /></Tilt>
@@ -131,12 +132,8 @@ function BestsellerDemo() {
         <section aria-labelledby="s1-about" className="border-y border-white/10 bg-[#14141c]">
           <div className="mx-auto grid max-w-6xl items-center gap-8 px-4 py-16 md:grid-cols-[0.5fr_1fr]">
             <Reveal>
-              <svg role="img" aria-label="Illustrative author portrait (not a real person)" viewBox="0 0 200 240" className="mx-auto w-48 rounded-2xl border border-white/10 md:w-full md:max-w-xs">
-                <defs><linearGradient id="s1g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#2a2a38" /><stop offset="1" stopColor="#0f0f16" /></linearGradient></defs>
-                <rect width="200" height="240" fill="url(#s1g)" />
-                <circle cx="100" cy="92" r="38" fill="#f3efe6" opacity="0.85" />
-                <path d="M30 240c0-52 31-80 70-80s70 28 70 80z" fill="#e5322d" opacity="0.9" />
-              </svg>
+              <Portrait name="Dane Corvin" skin="#c9966b" hair="#1d1d1d" style="short" shirt="#e5322d" beard bg={["#2a2a38", "#0f0f16"]} className="mx-auto w-48 rounded-2xl border border-white/10 md:w-full md:max-w-xs" />
+              <p className="mt-2 text-xs text-[#f3efe6]/50">Illustrated portrait, not a photograph.</p>
             </Reveal>
             <Reveal delay={0.1}>
               <Heading id="s1-about">Meet Dane Corvin</Heading>
@@ -151,7 +148,7 @@ function BestsellerDemo() {
           <Reveal>
             <Heading id="s1-latest-h">Latest release</Heading>
             <div className="mt-8 grid gap-8 md:grid-cols-[0.4fr_1fr]">
-              <div className="mx-auto w-48 md:w-full"><BookCover {...LATEST} tag="Book 5" /></div>
+              <div className="mx-auto w-48 md:w-full"><BookMockup tilt={-16}><CoverArt motif="harbor" title="Ninety Days to Midnight" author="Dane Corvin" tag="Book 5" palette={HARBOR_PAL} /></BookMockup></div>
               <div>
                 <h3 className="font-serif text-2xl font-bold">Ninety Days to Midnight</h3>
                 <p className="text-sm text-[#f3efe6]/60">The Harbor Line, Book 5 (sample listing)</p>
@@ -166,8 +163,18 @@ function BestsellerDemo() {
           </Reveal>
         </section>
 
+        {/* Trailer */}
+        <section id="s1-trailer" aria-labelledby="s1-trailer-h" className="scroll-mt-24 border-y border-white/10 bg-[#14141c]">
+          <div className="mx-auto max-w-5xl px-4 py-20">
+            <Heading id="s1-trailer-h">The trailer</Heading>
+            <div className="mt-8">
+              <TrailerPanel sample="bestseller" title="Ninety Days to Midnight" btnClass="bg-[#e5322d] text-white" className="border border-white/15" poster={<CoverArt motif="harbor" title="Ninety Days to Midnight" author="Dane Corvin" tag="Official trailer" palette={HARBOR_PAL} className="aspect-video w-full" label="Trailer poster artwork for Ninety Days to Midnight" />} />
+            </div>
+          </div>
+        </section>
+
         {/* Reviews */}
-        <section id="s1-reviews" aria-labelledby="s1-reviews-h" className="scroll-mt-24 border-y border-white/10 bg-[#14141c]">
+        <section id="s1-reviews" aria-labelledby="s1-reviews-h" className="scroll-mt-24">
           <div className="mx-auto max-w-6xl px-4 py-20">
             <Heading id="s1-reviews-h">What readers say</Heading>
             <p className="mt-2 text-sm text-[#e5322d]">Illustrative sample reviews. They are not real endorsements.</p>
@@ -192,7 +199,7 @@ function BestsellerDemo() {
               <button key={s} type="button" aria-pressed={series === s} onClick={() => { setSeries(s); trackEvent("showcase_sample_filter", { sample: "bestseller", series: s }); }} className={cn("min-h-11 border px-4 text-sm font-bold uppercase tracking-wider", FOCUS, series === s ? "border-[#e5322d] bg-[#e5322d] text-white" : "border-white/25 hover:bg-white/10")}>{s}</button>
             ))}
           </div>
-          <p className="mt-3 text-sm text-[#f3efe6]/60" aria-live="polite">Showing {shown.length} book{shown.length === 1 ? "" : "s"}. Titles and years are fictional.</p>
+          <p className="mt-3 text-sm text-[#f3efe6]/60" aria-live="polite">Showing {shown.length} book{shown.length === 1 ? "" : "s"}. Titles, covers and years are fictional.</p>
           <ul className="mt-6 grid grid-cols-2 gap-5 sm:grid-cols-3 lg:grid-cols-4">
             {shown.map((b) => (
               <li key={b.id}>
@@ -244,23 +251,8 @@ function BestsellerDemo() {
             {LINKS.map(([l, id]) => <a key={id} href={`#${id}`} className={cn("flex min-h-11 items-center text-sm uppercase tracking-wider text-[#f3efe6]/70 hover:text-white", FOCUS)}>{l}</a>)}
           </nav>
         </div>
-        <p className="mx-auto mt-6 max-w-6xl text-xs text-[#f3efe6]/45">Demonstration concept by Literary Marketing. All authors, titles, reviews and outlets are fictional.</p>
+        <p className="mx-auto mt-6 max-w-6xl text-xs text-[#f3efe6]/45">Demonstration concept by Literary Marketing. All authors, titles, reviews, outlets and artwork are fictional.</p>
       </footer>
-
-      {/* Trailer preview dialog */}
-      <dialog ref={dialog} aria-labelledby="s1-trailer-h" onClick={(e) => { if (e.target === dialog.current) dialog.current?.close(); }} className="m-auto w-[min(92vw,56rem)] border border-white/20 bg-[#0a0a0f] p-0 text-[#f3efe6] backdrop:bg-black/80">
-        <div className="flex items-center justify-between border-b border-white/10 px-4 py-2">
-          <h2 id="s1-trailer-h" className="font-serif text-lg font-bold">Book trailer preview</h2>
-          <button type="button" autoFocus onClick={() => dialog.current?.close()} className={cn("grid h-11 w-11 place-items-center", FOCUS)} aria-label="Close trailer"><X className="h-5 w-5" /></button>
-        </div>
-        <div className="grid aspect-video place-items-center bg-gradient-to-br from-[#7a0f14] to-[#0a0a0f] p-6 text-center">
-          <div>
-            <Play className="mx-auto h-14 w-14 motion-safe:animate-pulse" aria-hidden="true" />
-            <p className="mt-3 font-serif text-2xl font-bold uppercase">Ninety Days to Midnight</p>
-            <p className="mt-2 text-sm text-[#f3efe6]/75">Trailer slot. On a live site your real YouTube or Vimeo trailer plays here.</p>
-          </div>
-        </div>
-      </dialog>
     </div>
   );
 }
