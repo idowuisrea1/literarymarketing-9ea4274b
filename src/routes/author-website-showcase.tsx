@@ -2,7 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { useState } from "react";
 import { Reveal } from "@/components/site/primitives";
 import { ShowcaseHeader } from "@/components/showcase/ShowcaseHeader";
-import { BookCover } from "@/components/showcase/BookCover";
+import { CoverArt } from "@/components/showcase/art";
 import { GENRES, INDEXABLE, REFERENCES, REFERENCE_SOURCE, SAMPLES, SITE_ORIGIN, STYLES, type Sample } from "@/data/showcase";
 import { trackEvent } from "@/lib/analytics";
 import { cn } from "@/lib/utils";
@@ -42,9 +42,9 @@ function Card({ s }: { s: Sample }) {
   const live = s.status === "live" && s.demoPath;
   return (
     <article className="glass flex h-full flex-col overflow-hidden rounded-3xl">
-      <div className="relative grid place-items-center p-8" style={{ background: `radial-gradient(120% 90% at 50% 0%, ${s.cover.to}66, #08080c)` }}>
-        <span className={cn("absolute left-4 top-4 rounded-full px-3 py-1 font-mono text-[11px] uppercase tracking-widest", live ? "bg-gold text-primary-foreground" : "border text-muted-foreground")}>{live ? "Live demo" : "In design"}</span>
-        <div className="w-28 sm:w-32"><BookCover {...s.cover} /></div>
+      <div className="relative grid place-items-center p-8" style={{ background: `radial-gradient(120% 90% at 50% 0%, ${s.art.palette[1]}88, #08080c)` }}>
+        <span className={cn("absolute left-4 top-4 z-10 rounded-full px-3 py-1 font-mono text-[11px] uppercase tracking-widest", live ? "bg-gold text-primary-foreground" : "border text-muted-foreground")}>{live ? "Live demo" : "In design"}</span>
+        <div className="w-36 shadow-2xl sm:w-40"><CoverArt {...s.art} className="rounded-[3px]" /></div>
       </div>
       <div className="flex flex-1 flex-col p-6">
         <p className="font-mono text-xs uppercase tracking-widest text-cyan">Sample {s.number}</p>
@@ -98,10 +98,10 @@ function Showcase() {
               {STYLES.map((id) => <Chip key={id} on={style === id} onClick={() => { setStyle(id); trackEvent("showcase_filter", { style: id }); }}><span className="capitalize">{id}</span></Chip>)}
             </div>
           </div>
-          <p className="mt-4 text-sm text-muted-foreground" aria-live="polite">Showing {shown.length} of {SAMPLES.length} concepts. {live} live demo{live === 1 ? "" : "s"} available now; the rest are being built one at a time.</p>
+          <p className="mt-4 text-sm text-muted-foreground" aria-live="polite">Showing {shown.length} of {SAMPLES.length} concepts. {live} live demo{live === 1 ? "" : "s"} available. All names, books and artwork are fictional.</p>
 
           {shown.length === 0 ? (
-            <p className="mt-10 text-center text-muted-foreground">No concepts match those filters yet. <button type="button" className="text-gold underline" onClick={() => { setGenre("all"); setStyle("all"); }}>Clear filters</button></p>
+            <p className="mt-10 text-center text-muted-foreground">No concepts match those filters. <button type="button" className="text-gold underline" onClick={() => { setGenre("all"); setStyle("all"); }}>Clear filters</button></p>
           ) : (
             <div className="mt-8 grid gap-6 md:grid-cols-2 xl:grid-cols-3">
               {shown.map((s, i) => <Reveal key={s.id} delay={(i % 3) * 0.08} className="h-full"><Card s={s} /></Reveal>)}
@@ -128,7 +128,7 @@ function Showcase() {
 
         <section aria-label="Design research" className="mx-auto max-w-5xl px-5 pb-24">
           <details className="glass rounded-2xl p-5">
-            <summary className="min-h-11 cursor-pointer font-semibold">Design research behind the samples</summary>
+            <summary className="min-h-11 cursor-pointer font-semibold">Design research behind the first two samples</summary>
             <p className="mt-3 text-sm text-muted-foreground">These are independent concepts inspired by general design principles noted in <a className="text-gold underline" href={REFERENCE_SOURCE} target="_blank" rel="noopener noreferrer">Scott Lorenz's article on author websites</a>. They are not redesigns of those sites, no code, layout, artwork or text was reused, and Literarymarketing is not affiliated with any author listed. The observations below come from the article's descriptions.</p>
             <ul className="mt-4 grid gap-3 sm:grid-cols-2">
               {REFERENCES.map((r) => (

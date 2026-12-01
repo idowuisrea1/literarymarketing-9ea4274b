@@ -13,8 +13,16 @@ import { Route as IndexRouteImport } from './routes/index'
 import { Route as AdminRouteImport } from './routes/admin'
 import { Route as AuthorWebsiteShowcaseRouteImport } from './routes/author-website-showcase'
 import { Route as AuthorWebsiteShowcaseBestsellerRouteImport } from './routes/author-website-showcase_.bestseller'
+import { Route as AuthorWebsiteShowcaseChildrensRouteImport } from './routes/author-website-showcase_.childrens'
 import { Route as AuthorWebsiteShowcaseDirectoryRouteImport } from './routes/author-website-showcase_.directory'
+import { Route as AuthorWebsiteShowcaseFantasyRouteImport } from './routes/author-website-showcase_.fantasy'
 import { Route as AuthorWebsiteShowcaseLiteraryRouteImport } from './routes/author-website-showcase_.literary'
+import { Route as AuthorWebsiteShowcaseLuxuryRouteImport } from './routes/author-website-showcase_.luxury'
+import { Route as AuthorWebsiteShowcaseMemoirRouteImport } from './routes/author-website-showcase_.memoir'
+import { Route as AuthorWebsiteShowcaseNonfictionRouteImport } from './routes/author-website-showcase_.nonfiction'
+import { Route as AuthorWebsiteShowcaseRomanceRouteImport } from './routes/author-website-showcase_.romance'
+import { Route as AuthorWebsiteShowcaseStarterRouteImport } from './routes/author-website-showcase_.starter'
+import { Route as AuthorWebsiteShowcaseThrillerRouteImport } from './routes/author-website-showcase_.thriller'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -37,10 +45,22 @@ const AuthorWebsiteShowcaseBestsellerRoute =
     path: '/author-website-showcase/bestseller',
     getParentRoute: () => rootRouteImport,
   } as any)
+const AuthorWebsiteShowcaseChildrensRoute =
+  AuthorWebsiteShowcaseChildrensRouteImport.update({
+    id: '/author-website-showcase_/childrens',
+    path: '/author-website-showcase/childrens',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const AuthorWebsiteShowcaseDirectoryRoute =
   AuthorWebsiteShowcaseDirectoryRouteImport.update({
     id: '/author-website-showcase_/directory',
     path: '/author-website-showcase/directory',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const AuthorWebsiteShowcaseFantasyRoute =
+  AuthorWebsiteShowcaseFantasyRouteImport.update({
+    id: '/author-website-showcase_/fantasy',
+    path: '/author-website-showcase/fantasy',
     getParentRoute: () => rootRouteImport,
   } as any)
 const AuthorWebsiteShowcaseLiteraryRoute =
@@ -49,22 +69,74 @@ const AuthorWebsiteShowcaseLiteraryRoute =
     path: '/author-website-showcase/literary',
     getParentRoute: () => rootRouteImport,
   } as any)
+const AuthorWebsiteShowcaseLuxuryRoute =
+  AuthorWebsiteShowcaseLuxuryRouteImport.update({
+    id: '/author-website-showcase_/luxury',
+    path: '/author-website-showcase/luxury',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const AuthorWebsiteShowcaseMemoirRoute =
+  AuthorWebsiteShowcaseMemoirRouteImport.update({
+    id: '/author-website-showcase_/memoir',
+    path: '/author-website-showcase/memoir',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const AuthorWebsiteShowcaseNonfictionRoute =
+  AuthorWebsiteShowcaseNonfictionRouteImport.update({
+    id: '/author-website-showcase_/nonfiction',
+    path: '/author-website-showcase/nonfiction',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const AuthorWebsiteShowcaseRomanceRoute =
+  AuthorWebsiteShowcaseRomanceRouteImport.update({
+    id: '/author-website-showcase_/romance',
+    path: '/author-website-showcase/romance',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const AuthorWebsiteShowcaseStarterRoute =
+  AuthorWebsiteShowcaseStarterRouteImport.update({
+    id: '/author-website-showcase_/starter',
+    path: '/author-website-showcase/starter',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const AuthorWebsiteShowcaseThrillerRoute =
+  AuthorWebsiteShowcaseThrillerRouteImport.update({
+    id: '/author-website-showcase_/thriller',
+    path: '/author-website-showcase/thriller',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/admin': typeof AdminRoute
   '/author-website-showcase': typeof AuthorWebsiteShowcaseRoute
   '/author-website-showcase/bestseller': typeof AuthorWebsiteShowcaseBestsellerRoute
+  '/author-website-showcase/childrens': typeof AuthorWebsiteShowcaseChildrensRoute
   '/author-website-showcase/directory': typeof AuthorWebsiteShowcaseDirectoryRoute
+  '/author-website-showcase/fantasy': typeof AuthorWebsiteShowcaseFantasyRoute
   '/author-website-showcase/literary': typeof AuthorWebsiteShowcaseLiteraryRoute
+  '/author-website-showcase/luxury': typeof AuthorWebsiteShowcaseLuxuryRoute
+  '/author-website-showcase/memoir': typeof AuthorWebsiteShowcaseMemoirRoute
+  '/author-website-showcase/nonfiction': typeof AuthorWebsiteShowcaseNonfictionRoute
+  '/author-website-showcase/romance': typeof AuthorWebsiteShowcaseRomanceRoute
+  '/author-website-showcase/starter': typeof AuthorWebsiteShowcaseStarterRoute
+  '/author-website-showcase/thriller': typeof AuthorWebsiteShowcaseThrillerRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/admin': typeof AdminRoute
   '/author-website-showcase': typeof AuthorWebsiteShowcaseRoute
   '/author-website-showcase/bestseller': typeof AuthorWebsiteShowcaseBestsellerRoute
+  '/author-website-showcase/childrens': typeof AuthorWebsiteShowcaseChildrensRoute
   '/author-website-showcase/directory': typeof AuthorWebsiteShowcaseDirectoryRoute
+  '/author-website-showcase/fantasy': typeof AuthorWebsiteShowcaseFantasyRoute
   '/author-website-showcase/literary': typeof AuthorWebsiteShowcaseLiteraryRoute
+  '/author-website-showcase/luxury': typeof AuthorWebsiteShowcaseLuxuryRoute
+  '/author-website-showcase/memoir': typeof AuthorWebsiteShowcaseMemoirRoute
+  '/author-website-showcase/nonfiction': typeof AuthorWebsiteShowcaseNonfictionRoute
+  '/author-website-showcase/romance': typeof AuthorWebsiteShowcaseRomanceRoute
+  '/author-website-showcase/starter': typeof AuthorWebsiteShowcaseStarterRoute
+  '/author-website-showcase/thriller': typeof AuthorWebsiteShowcaseThrillerRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -72,8 +144,16 @@ export interface FileRoutesById {
   '/admin': typeof AdminRoute
   '/author-website-showcase': typeof AuthorWebsiteShowcaseRoute
   '/author-website-showcase_/bestseller': typeof AuthorWebsiteShowcaseBestsellerRoute
+  '/author-website-showcase_/childrens': typeof AuthorWebsiteShowcaseChildrensRoute
   '/author-website-showcase_/directory': typeof AuthorWebsiteShowcaseDirectoryRoute
+  '/author-website-showcase_/fantasy': typeof AuthorWebsiteShowcaseFantasyRoute
   '/author-website-showcase_/literary': typeof AuthorWebsiteShowcaseLiteraryRoute
+  '/author-website-showcase_/luxury': typeof AuthorWebsiteShowcaseLuxuryRoute
+  '/author-website-showcase_/memoir': typeof AuthorWebsiteShowcaseMemoirRoute
+  '/author-website-showcase_/nonfiction': typeof AuthorWebsiteShowcaseNonfictionRoute
+  '/author-website-showcase_/romance': typeof AuthorWebsiteShowcaseRomanceRoute
+  '/author-website-showcase_/starter': typeof AuthorWebsiteShowcaseStarterRoute
+  '/author-website-showcase_/thriller': typeof AuthorWebsiteShowcaseThrillerRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -82,24 +162,48 @@ export interface FileRouteTypes {
     | '/admin'
     | '/author-website-showcase'
     | '/author-website-showcase/bestseller'
+    | '/author-website-showcase/childrens'
     | '/author-website-showcase/directory'
+    | '/author-website-showcase/fantasy'
     | '/author-website-showcase/literary'
+    | '/author-website-showcase/luxury'
+    | '/author-website-showcase/memoir'
+    | '/author-website-showcase/nonfiction'
+    | '/author-website-showcase/romance'
+    | '/author-website-showcase/starter'
+    | '/author-website-showcase/thriller'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
     | '/admin'
     | '/author-website-showcase'
     | '/author-website-showcase/bestseller'
+    | '/author-website-showcase/childrens'
     | '/author-website-showcase/directory'
+    | '/author-website-showcase/fantasy'
     | '/author-website-showcase/literary'
+    | '/author-website-showcase/luxury'
+    | '/author-website-showcase/memoir'
+    | '/author-website-showcase/nonfiction'
+    | '/author-website-showcase/romance'
+    | '/author-website-showcase/starter'
+    | '/author-website-showcase/thriller'
   id:
     | '__root__'
     | '/'
     | '/admin'
     | '/author-website-showcase'
     | '/author-website-showcase_/bestseller'
+    | '/author-website-showcase_/childrens'
     | '/author-website-showcase_/directory'
+    | '/author-website-showcase_/fantasy'
     | '/author-website-showcase_/literary'
+    | '/author-website-showcase_/luxury'
+    | '/author-website-showcase_/memoir'
+    | '/author-website-showcase_/nonfiction'
+    | '/author-website-showcase_/romance'
+    | '/author-website-showcase_/starter'
+    | '/author-website-showcase_/thriller'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -107,8 +211,16 @@ export interface RootRouteChildren {
   AdminRoute: typeof AdminRoute
   AuthorWebsiteShowcaseRoute: typeof AuthorWebsiteShowcaseRoute
   AuthorWebsiteShowcaseBestsellerRoute: typeof AuthorWebsiteShowcaseBestsellerRoute
+  AuthorWebsiteShowcaseChildrensRoute: typeof AuthorWebsiteShowcaseChildrensRoute
   AuthorWebsiteShowcaseDirectoryRoute: typeof AuthorWebsiteShowcaseDirectoryRoute
+  AuthorWebsiteShowcaseFantasyRoute: typeof AuthorWebsiteShowcaseFantasyRoute
   AuthorWebsiteShowcaseLiteraryRoute: typeof AuthorWebsiteShowcaseLiteraryRoute
+  AuthorWebsiteShowcaseLuxuryRoute: typeof AuthorWebsiteShowcaseLuxuryRoute
+  AuthorWebsiteShowcaseMemoirRoute: typeof AuthorWebsiteShowcaseMemoirRoute
+  AuthorWebsiteShowcaseNonfictionRoute: typeof AuthorWebsiteShowcaseNonfictionRoute
+  AuthorWebsiteShowcaseRomanceRoute: typeof AuthorWebsiteShowcaseRomanceRoute
+  AuthorWebsiteShowcaseStarterRoute: typeof AuthorWebsiteShowcaseStarterRoute
+  AuthorWebsiteShowcaseThrillerRoute: typeof AuthorWebsiteShowcaseThrillerRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -141,6 +253,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthorWebsiteShowcaseBestsellerRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/author-website-showcase_/childrens': {
+      id: '/author-website-showcase_/childrens'
+      path: '/author-website-showcase/childrens'
+      fullPath: '/author-website-showcase/childrens'
+      preLoaderRoute: typeof AuthorWebsiteShowcaseChildrensRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/author-website-showcase_/directory': {
       id: '/author-website-showcase_/directory'
       path: '/author-website-showcase/directory'
@@ -148,11 +267,60 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthorWebsiteShowcaseDirectoryRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/author-website-showcase_/fantasy': {
+      id: '/author-website-showcase_/fantasy'
+      path: '/author-website-showcase/fantasy'
+      fullPath: '/author-website-showcase/fantasy'
+      preLoaderRoute: typeof AuthorWebsiteShowcaseFantasyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/author-website-showcase_/literary': {
       id: '/author-website-showcase_/literary'
       path: '/author-website-showcase/literary'
       fullPath: '/author-website-showcase/literary'
       preLoaderRoute: typeof AuthorWebsiteShowcaseLiteraryRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/author-website-showcase_/luxury': {
+      id: '/author-website-showcase_/luxury'
+      path: '/author-website-showcase/luxury'
+      fullPath: '/author-website-showcase/luxury'
+      preLoaderRoute: typeof AuthorWebsiteShowcaseLuxuryRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/author-website-showcase_/memoir': {
+      id: '/author-website-showcase_/memoir'
+      path: '/author-website-showcase/memoir'
+      fullPath: '/author-website-showcase/memoir'
+      preLoaderRoute: typeof AuthorWebsiteShowcaseMemoirRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/author-website-showcase_/nonfiction': {
+      id: '/author-website-showcase_/nonfiction'
+      path: '/author-website-showcase/nonfiction'
+      fullPath: '/author-website-showcase/nonfiction'
+      preLoaderRoute: typeof AuthorWebsiteShowcaseNonfictionRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/author-website-showcase_/romance': {
+      id: '/author-website-showcase_/romance'
+      path: '/author-website-showcase/romance'
+      fullPath: '/author-website-showcase/romance'
+      preLoaderRoute: typeof AuthorWebsiteShowcaseRomanceRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/author-website-showcase_/starter': {
+      id: '/author-website-showcase_/starter'
+      path: '/author-website-showcase/starter'
+      fullPath: '/author-website-showcase/starter'
+      preLoaderRoute: typeof AuthorWebsiteShowcaseStarterRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/author-website-showcase_/thriller': {
+      id: '/author-website-showcase_/thriller'
+      path: '/author-website-showcase/thriller'
+      fullPath: '/author-website-showcase/thriller'
+      preLoaderRoute: typeof AuthorWebsiteShowcaseThrillerRouteImport
       parentRoute: typeof rootRouteImport
     }
   }
@@ -163,8 +331,16 @@ const rootRouteChildren: RootRouteChildren = {
   AdminRoute: AdminRoute,
   AuthorWebsiteShowcaseRoute: AuthorWebsiteShowcaseRoute,
   AuthorWebsiteShowcaseBestsellerRoute: AuthorWebsiteShowcaseBestsellerRoute,
+  AuthorWebsiteShowcaseChildrensRoute: AuthorWebsiteShowcaseChildrensRoute,
   AuthorWebsiteShowcaseDirectoryRoute: AuthorWebsiteShowcaseDirectoryRoute,
+  AuthorWebsiteShowcaseFantasyRoute: AuthorWebsiteShowcaseFantasyRoute,
   AuthorWebsiteShowcaseLiteraryRoute: AuthorWebsiteShowcaseLiteraryRoute,
+  AuthorWebsiteShowcaseLuxuryRoute: AuthorWebsiteShowcaseLuxuryRoute,
+  AuthorWebsiteShowcaseMemoirRoute: AuthorWebsiteShowcaseMemoirRoute,
+  AuthorWebsiteShowcaseNonfictionRoute: AuthorWebsiteShowcaseNonfictionRoute,
+  AuthorWebsiteShowcaseRomanceRoute: AuthorWebsiteShowcaseRomanceRoute,
+  AuthorWebsiteShowcaseStarterRoute: AuthorWebsiteShowcaseStarterRoute,
+  AuthorWebsiteShowcaseThrillerRoute: AuthorWebsiteShowcaseThrillerRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

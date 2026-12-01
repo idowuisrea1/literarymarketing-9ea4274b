@@ -42,11 +42,30 @@ function host(url: string) {
   try { return new URL(url).hostname.replace(/^www\./, ""); } catch { return url; }
 }
 
-function RefCard({ r, onPreview }: { r: Ref; onPreview: (r: Ref) => void }) {
+/**
+ * Thumbnail: a real screenshot of the site, captured automatically by the WordPress mShots service.
+ * If that cannot load (or the site is a Facebook group), an ORIGINAL generated graphic is shown
+ * instead and is labelled "Generated thumbnail" so it is never mistaken for a capture.
+ */
+function Thumb({ r }: { r: Ref }) {
+  const [state, setState] = useState<"shot" | "gen">(r.noEmbed ? "gen" : "shot");
   const h = hue(r.name);
   return (
+    <div className="relative aspect-[16/10] overflow-hidden bg-black/30">
+      {state === "shot" ? (
+        <img src={`https://s0.wp.com/mshots/v1/${encodeURIComponent(r.url)}?w=640&h=400`} alt={`Screenshot of the ${r.name} website`} width={640} height={400} loading="lazy" decoding="async" onError={() => setState("gen")} className="h-full w-full object-cover object-top" />
+      ) : (
+        <div aria-hidden="true" className="grid h-full w-full place-items-center font-serif text-5xl text-white/90" style={{ background: `linear-gradient(135deg, hsl(${h} 45% 24%), hsl(${(h + 40) % 360} 55% 40%))` }}>{initials(r.name)}</div>
+      )}
+      <span className="absolute left-2 top-2 rounded bg-black/75 px-2 py-0.5 font-mono text-[10px] uppercase tracking-widest text-white">{state === "shot" ? "Screenshot" : "Generated thumbnail"}</span>
+    </div>
+  );
+}
+
+function RefCard({ r, onPreview }: { r: Ref; onPreview: (r: Ref) => void }) {
+  return (
     <article className="glass flex h-full flex-col overflow-hidden rounded-2xl">
-      <div aria-hidden="true" className="grid h-24 place-items-center font-serif text-4xl text-white/90" style={{ background: `linear-gradient(135deg, hsl(${h} 45% 24%), hsl(${(h + 40) % 360} 55% 40%))` }}>{initials(r.name)}</div>
+      <Thumb r={r} />
       <div className="flex flex-1 flex-col p-4">
         <p className="font-mono text-[10px] uppercase tracking-widest text-cyan">{r.category}</p>
         <h3 className="mt-1 font-serif text-xl leading-snug">{r.name}</h3>
@@ -96,7 +115,7 @@ function Directory() {
         <p className="font-mono text-xs uppercase tracking-[0.3em] text-cyan">Website examples</p>
         <h1 className="mt-3 max-w-4xl text-4xl font-semibold leading-tight sm:text-5xl">125 real websites to explore, for authors and writers.</h1>
         <p className="mt-4 max-w-3xl text-lg text-muted-foreground">Open any site live, or preview it here without leaving. When you know what you like, tell us and we will build you a website with the features you love.</p>
-        <p className="callout mt-5 max-w-3xl rounded-xl border border-gold/40 bg-gold/5 p-4 text-sm">These are other people's websites, shown for inspiration. Literary Marketing did not build them and is not affiliated with them. Each opens on its own site. We link to them and do not copy their images, text, code or branding.</p>
+        <p className="callout mt-5 max-w-3xl rounded-xl border border-gold/40 bg-gold/5 p-4 text-sm">These are other people's websites, shown for inspiration. Literary Marketing did not build them and is not affiliated with them. Each opens on its own site. Cards marked "Screenshot" are small automatic captures from the WordPress mShots service and can take a moment to appear the first time. Cards marked "Generated thumbnail" are original graphics, not captures of the site.</p>
 
         <div role="group" aria-label="Collection" className="mt-8 flex flex-wrap gap-2">
           <button type="button" aria-pressed={tab === "author"} onClick={() => { setTab("author"); setCat("All"); reset(); }} className={cn("min-h-11 rounded-full border px-5 text-sm", RING, tab === "author" ? "border-gold bg-gold/10 text-gold" : "text-muted-foreground hover:text-foreground")}>Author websites ({AUTHOR_REFS.length})</button>
